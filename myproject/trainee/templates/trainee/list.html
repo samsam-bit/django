@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{%block title%}
+tracks
+{%endblock%}
+
+{%block content%}
+<a href="{% url 'inserttrainee' %}"> Insert New Trainee </a>
+<h1>All Trainees</h1>
+<table width="100%" border="" 1 style="table-layout: fixed;">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th> Image </th>
+        <th> Action </th>
+    </tr>
+    {% for trainee in trainees%}
+    <tr>
+        <td>{{trainee.id}}</td>
+        <td>{{trainee.name}}</td>
+        <td> {{trainee.email}}</td>
+       <td>
+    {% if trainee.image %}
+        <img src="{{ trainee.image.url }}" width="100" height="100" alt="{{ trainee.name }}">
+    {% else %}
+        No image
+    {% endif %}
+</td>
+
+        <td><a href="{% url 'updatetrainee' trainee.id%}" > Update</a> 
+        <a href ="{% url 'inserttrainee' %}">
+            Insert
+        </a>  </td>
+        
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{%endblock%}
